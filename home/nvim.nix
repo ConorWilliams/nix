@@ -61,6 +61,7 @@ in
       blink-cmp
       friendly-snippets
       render-markdown-nvim
+      markdown-preview-nvim
       zk-nvim
       gitsigns-nvim
       persistence-nvim
