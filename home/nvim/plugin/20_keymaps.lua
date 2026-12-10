@@ -33,14 +33,14 @@ local resize = {
 }
 map('n', '<leader>pr', function()
   while true do
-    vim.api.nvim_echo({ { 'Resize: arrows, any other key to stop' } }, false, {})
+    vim.api.nvim_echo({ { 'Resize: arrows, any other key to stop' } }, false)
     vim.cmd.redraw()
-    local ok, key = pcall(vim.fn.getcharstr)
-    local step = ok and resize[vim.fn.keytrans(key)]
+    local key = vim.npcall(vim.fn.getcharstr)
+    local step = key and resize[vim.fn.keytrans(key)]
     if not step then break end
     step()
   end
-  vim.api.nvim_echo({ { '' } }, false, {})
+  vim.api.nvim_echo({ { '' } }, false)
 end, { desc = 'Resize mode' })
 
 -- Buffers

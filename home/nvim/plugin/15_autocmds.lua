@@ -1,12 +1,12 @@
 -- Small automatic behaviours, from LazyVim's autocmds.
 
-local group = vim.api.nvim_create_augroup('config-autocmds', {})
+local group = vim.api.nvim_create_augroup('config-autocmds')
 local autocmd = function(event, opts)
   vim.api.nvim_create_autocmd(event, vim.tbl_extend('force', { group = group }, opts))
 end
 
--- Briefly highlight yanked text
-autocmd('TextYankPost', { callback = function() vim.hl.on_yank() end })
+-- Briefly highlight yanked and put text (yanky's puts too: 50_editing.lua)
+autocmd({ 'TextYankPost', 'TextPutPost' }, { callback = function() vim.hl.hl_op() end })
 
 -- Reopening a file puts the cursor back where it was (the " mark)
 autocmd('BufReadPost', {

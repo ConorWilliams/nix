@@ -29,7 +29,7 @@ conform.setup({
 -- Separate from conform: listing a formatter for all filetypes there would
 -- stop its fallback to the language server (ruff).
 vim.api.nvim_create_autocmd('BufWritePre', {
-  group = vim.api.nvim_create_augroup('config-trim', {}),
+  group = vim.api.nvim_create_augroup('config-trim'),
   callback = function(ev)
     if vim.g.autoformat == false or not vim.bo[ev.buf].modifiable then return end
     local view = vim.fn.winsaveview()
