@@ -197,6 +197,14 @@ in
             (bind "Alt h" { GoToPreviousTab = { }; })
             (bind "Alt l" { GoToNextTab = { }; })
             (bind "Alt f" (launch "find"))
+            # mosh can't pass Shift Enter on (zzh's Claude and fish would see
+            # Enter): send Alt Enter, their other newline key, in its place.
+            (bind "Shift Enter" {
+              Write._args = [
+                27
+                13
+              ];
+            })
           ];
           normal._children = [
             (bind "s" (mode "session"))

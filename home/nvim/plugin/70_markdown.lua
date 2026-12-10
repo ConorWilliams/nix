@@ -42,6 +42,21 @@ Snacks.toggle({
   set = require('render-markdown').set,
 }):map('<leader>um')
 
+-- markdown-preview: <leader>cp opens the buffer in the browser, kept in step
+-- as it's edited (as in LazyVim). The URL is echoed too, for when no browser
+-- opens (e.g. over ssh).
+vim.g.mkdp_echo_preview_url = 1
+vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('config-markdown-preview', {}),
+  pattern = 'markdown',
+  callback = function(ev)
+    vim.keymap.set('n', '<leader>cp', '<cmd>MarkdownPreviewToggle<cr>', {
+      buffer = ev.buf,
+      desc = 'Markdown preview',
+    })
+  end,
+})
+
 -- zk: notes. Its language server (links, tags, backlinks) starts in any
 -- folder with a .zk notebook.
 require('zk').setup({
