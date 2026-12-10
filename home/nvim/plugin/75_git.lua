@@ -85,8 +85,8 @@ local lazygit = function(cwd)
     win = {
       -- (also runs when the float is only hidden: then there's no file yet)
       on_close = function()
-        local ok, lines = pcall(vim.fn.readfile, new_dir_file)
-        local dir = ok and lines[1]
+        local lines = vim.npcall(vim.fn.readfile, new_dir_file)
+        local dir = lines and lines[1]
         if dir and Snacks.git.get_root(dir) ~= from then
           vim.schedule(function() switch_worktree(dir) end)
         end

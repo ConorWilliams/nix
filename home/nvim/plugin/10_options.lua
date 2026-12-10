@@ -1,4 +1,4 @@
--- Options. Only things that differ from Neovim 0.12's defaults; mostly the
+-- Options. Only things that differ from Neovim 0.13's defaults; mostly the
 -- LazyVim settings carried over. See :help '<option>' for any of them.
 
 -- General

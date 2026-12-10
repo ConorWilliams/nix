@@ -35,16 +35,19 @@ require('go-up').setup()
 -- used by which-key and others.
 require('mini.icons').setup()
 
--- Statusline at the bottom, kept light: mode, a red REC @q while a macro
--- records (ui2 with cmdheight=0 doesn't show it), git branch, diagnostics
--- counts, file name (+ [+] when modified), then search count and line:col.
+-- Statusline at the bottom, kept light: mode, @host over SSH (as nvim's
+-- own statusline does), a red REC @q while a macro records (ui2 with
+-- cmdheight=0 doesn't show it), git branch, diagnostics counts, file name
+-- (+ [+] when modified), then search count and line:col.
 local statusline = require('mini.statusline')
+local remote = vim.env.SSH_CONNECTION and ('@' .. vim.fn.hostname()) or ''
 statusline.setup({
   content = {
     active = function()
       local mode, mode_hl = statusline.section_mode({ trunc_width = 120 })
       return statusline.combine_groups({
         { hl = mode_hl, strings = { mode } },
+        { hl = 'StatusLineRemote', strings = { remote } },
         {
           hl = 'StatusRecording',
           strings = { vim.fn.reg_recording() ~= '' and ('REC @' .. vim.fn.reg_recording()) or '' },
@@ -69,7 +72,7 @@ statusline.setup({
 })
 
 vim.api.nvim_create_autocmd({ 'RecordingEnter', 'RecordingLeave' }, {
-  group = vim.api.nvim_create_augroup('config-recording', {}),
+  group = vim.api.nvim_create_augroup('config-recording'),
   callback = function() vim.schedule(vim.cmd.redrawstatus) end,
 })
 
