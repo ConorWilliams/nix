@@ -84,6 +84,11 @@ local layouts = {
 }
 local shape = function() return vim.o.columns > 2 * vim.o.lines and 'wide' or 'tall' end
 
+-- Directories open in the snacks explorer, not 0.13's built-in browser
+-- (:help dir), which would also claim them. Its plugin loads after this
+-- config's and skips itself when this is set.
+vim.g.loaded_nvim_dir_plugin = true
+
 require('snacks').setup({
   toggle = { wk_desc = '' }, -- which-key: just the name; the icon shows on/off
   explorer = {}, -- also opens directories (`nvim .`) instead of netrw
@@ -167,7 +172,7 @@ map('<leader>bs', function()
   local file = scratch_dir .. '/' .. root:gsub('/', '%%') .. '.md'
   vim.cmd.edit(vim.fn.fnameescape(file))
 end, 'Scratch buffer')
-local scratch_group = vim.api.nvim_create_augroup('config-scratch', {})
+local scratch_group = vim.api.nvim_create_augroup('config-scratch')
 -- (also when a session brings it back) for the tabline: the name of its
 -- repo or folder, the last part of the file name
 vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufRead' }, {

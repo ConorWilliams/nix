@@ -42,8 +42,8 @@ map({ 'o', 'x' }, 'R', flash.treesitter_search, { desc = 'Treesitter search' })
 require('yanky').setup({
   -- (Nothing to sync from the clipboard: nvim never reads it, 10_options.lua)
   system_clipboard = { sync_with_ring = false },
-  -- Pastes flash briefly; yanks already do (15_autocmds.lua)
-  highlight = { on_yank = false, timer = 150 },
+  -- Yanks and puts already flash (15_autocmds.lua)
+  highlight = { on_yank = false, on_put = false },
 })
 local plug = function(name) return '<Plug>(Yanky' .. name .. ')' end
 map({ 'n', 'x' }, 'y', plug('Yank'), { desc = 'Yank' })

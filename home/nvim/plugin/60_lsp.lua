@@ -25,7 +25,7 @@ vim.lsp.enable(servers)
 -- isn't installed, e.g. missing from the project's devshell.
 local warned = {}
 vim.api.nvim_create_autocmd('FileType', {
-  group = vim.api.nvim_create_augroup('config-lsp-missing', {}),
+  group = vim.api.nvim_create_augroup('config-lsp-missing'),
   callback = function(ev)
     for _, name in ipairs(servers) do
       local config = vim.lsp.config[name]
@@ -46,7 +46,7 @@ vim.api.nvim_create_autocmd('FileType', {
 -- Keys for buffers with a server attached, as in LazyVim. Built in already:
 -- K hover, [d ]d diagnostics, gO document symbols.
 vim.api.nvim_create_autocmd('LspAttach', {
-  group = vim.api.nvim_create_augroup('config-lsp', {}),
+  group = vim.api.nvim_create_augroup('config-lsp'),
   callback = function(ev)
     -- Not for copilot, which only does inline suggestions (80_ai.lua)
     local client = vim.lsp.get_client_by_id(ev.data.client_id)
@@ -84,7 +84,7 @@ Snacks.toggle({
 -- progress messages, which ui2 shows in its message window (from :h
 -- LspProgress).
 vim.api.nvim_create_autocmd('LspProgress', {
-  group = vim.api.nvim_create_augroup('config-lsp-progress', {}),
+  group = vim.api.nvim_create_augroup('config-lsp-progress'),
   callback = function(ev)
     local value = ev.data.params.value
     vim.api.nvim_echo({ { value.message or 'done' } }, false, {

@@ -4,7 +4,7 @@
 -- itself, so do it here whenever a buffer's filetype has a parser.
 
 vim.api.nvim_create_autocmd('FileType', {
-  group = vim.api.nvim_create_augroup('config-treesitter', {}),
+  group = vim.api.nvim_create_augroup('config-treesitter'),
   callback = function(ev)
     local lang = vim.treesitter.language.get_lang(ev.match)
     if not (lang and vim.treesitter.language.add(lang)) then return end
@@ -17,7 +17,7 @@ vim.api.nvim_create_autocmd('FileType', {
     -- Not for Markdown: there it would undo the list-item indent when
     -- wrapping (gw/gq), which nvim's own list handling gets right.
     if lang ~= 'markdown' and vim.treesitter.query.get(lang, 'indents') then
-      vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      vim.bo[ev.buf].indentexpr = require('nvim-treesitter').indentexpr
     end
   end,
 })

@@ -4,7 +4,7 @@
 -- Prose filetypes: wrap long lines and check spelling (as in LazyVim).
 -- `zg` adds a word to spell/en.utf-8.add, which lives in this repo.
 vim.api.nvim_create_autocmd('FileType', {
-  group = vim.api.nvim_create_augroup('config-prose', {}),
+  group = vim.api.nvim_create_augroup('config-prose'),
   pattern = { 'markdown', 'text', 'gitcommit', 'typst', 'tex' },
   callback = function(ev)
     vim.opt_local.wrap = true
@@ -47,7 +47,7 @@ Snacks.toggle({
 -- opens (e.g. over ssh).
 vim.g.mkdp_echo_preview_url = 1
 vim.api.nvim_create_autocmd('FileType', {
-  group = vim.api.nvim_create_augroup('config-markdown-preview', {}),
+  group = vim.api.nvim_create_augroup('config-markdown-preview'),
   pattern = 'markdown',
   callback = function(ev)
     vim.keymap.set('n', '<leader>cp', '<cmd>MarkdownPreviewToggle<cr>', {

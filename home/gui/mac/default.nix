@@ -9,6 +9,16 @@
   imports = [ ../. ]; # the GUI layer
 
   programs = {
+    mpv = {
+      enable = true;
+      config = {
+        vo = "gpu-next";
+        hwdec = "auto";
+        # macvk needs an explicit hint to enable HDR on the XDR display.
+        target-colorspace-hint = "yes";
+      };
+    };
+
     # The window manager, AeroSpace, from Nix. Home Manager starts it at login
     aerospace = {
       enable = true;

@@ -7,7 +7,8 @@ local persistence = require('persistence')
 persistence.setup()
 -- Not terminals (restoring would re-run e.g. a hidden lazygit) or empty
 -- windows; as in LazyVim.
-vim.opt.sessionoptions:remove({ 'terminal', 'blank' })
+vim.opt.sessionoptions:remove('terminal')
+vim.opt.sessionoptions:remove('blank')
 
 -- Start screen (snacks dashboard, LazyVim's look): shown when nvim starts
 -- without files. Snacks reads this at startup, so it can be set here rather
